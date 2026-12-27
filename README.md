@@ -28,12 +28,8 @@ The tests use fake APIs and don't touch your accounts.
 
 ## Releasing
 
-Raise `version` in the package's `package.json` and in its `src/server.ts`, commit, then publish. A published version can't be replaced.
+GitHub Actions publishes to npm when you create a GitHub release. A published version can't be replaced.
 
-```sh
-npm login
-npm publish -w appstoreconnect-mcp
-npm publish -w googleplayconsole-mcp
-```
-
-Each publish runs that package's tests first.
+1. Raise the version: `npm version patch -w appstoreconnect-mcp` or `npm version patch -w googleplayconsole-mcp`. Put the same number in that package's `src/server.ts`.
+2. Commit and push.
+3. Create a release on GitHub. Only versions that aren't on npm yet are published, after their tests pass.
