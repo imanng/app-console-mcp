@@ -40,7 +40,7 @@ Never paste the key into a chat or copy it into a project folder.
 Where forms don't work, reading and draft editing still do, and [the rest is refused](#what-asks-you-first).
 The agent docs were read on 27 December 2026. These tools change often.
 
-Every agent runs the same command, `npx -y appstoreconnect-mcp`. It downloads the server from npm the first time, so the first start is slower.
+Every agent runs the same command, `npx -y @imanng/appstoreconnect-mcp`. It downloads the server from npm the first time, so the first start is slower.
 If your agent can't find `npx`, which can happen with nvm, [run it from source](#run-from-source) with full paths instead.
 
 After connecting, start the agent and ask: "List my apps in App Store Connect."
@@ -48,7 +48,7 @@ After connecting, start the agent and ask: "List my apps in App Store Connect."
 #### Claude Code
 
 ```sh
-claude mcp add --scope user appstoreconnect -- npx -y appstoreconnect-mcp
+claude mcp add --scope user appstoreconnect -- npx -y @imanng/appstoreconnect-mcp
 ```
 
 Then stop Claude from reading the key. Add this to `~/.claude/settings.json`, merging it with any `permissions` you already have:
@@ -69,7 +69,7 @@ This blocks Claude Code's file tools and common commands such as `cat`. It does 
 #### Codex CLI
 
 ```sh
-codex mcp add appstoreconnect -- npx -y appstoreconnect-mcp
+codex mcp add appstoreconnect -- npx -y @imanng/appstoreconnect-mcp
 ```
 
 Then edit `~/.codex/config.toml`. In the `[mcp_servers.appstoreconnect]` table that the command wrote, add this line. Codex stops a tool after 60 seconds by default, which can be too short for an upload:
@@ -111,7 +111,7 @@ Cursor is now called Grok Build. Add this to `~/.cursor/mcp.json`:
     "appstoreconnect": {
       "type": "stdio",
       "command": "npx",
-      "args": ["-y", "appstoreconnect-mcp"]
+      "args": ["-y", "@imanng/appstoreconnect-mcp"]
     }
   }
 }
@@ -119,7 +119,7 @@ Cursor is now called Grok Build. Add this to `~/.cursor/mcp.json`:
 
 To make the agent ask before it reads the key, set Settings → Agents → Approvals & Execution → **Read Access** to **Workspace** (version 3.23 or later). This does not apply in **Run Everything** mode, so don't use that mode with this server ([MCP](https://docs.grok.com/build/agents-window/mcp) and [run modes](https://docs.grok.com/build/agents-window/agent/security/run-modes) docs).
 
-For the `grok` terminal tool, run `grok mcp add appstoreconnect -- npx -y appstoreconnect-mcp`. We found no documented way to block the key folder there.
+For the `grok` terminal tool, run `grok mcp add appstoreconnect -- npx -y @imanng/appstoreconnect-mcp`. We found no documented way to block the key folder there.
 
 #### VS Code and Copilot CLI
 
@@ -131,7 +131,7 @@ Add this to `~/.copilot/mcp-config.json`:
     "appstoreconnect": {
       "type": "stdio",
       "command": "npx",
-      "args": ["-y", "appstoreconnect-mcp"],
+      "args": ["-y", "@imanng/appstoreconnect-mcp"],
       "tools": ["*"]
     }
   }
@@ -143,7 +143,7 @@ We found no documented way to block the key folder. Keep manual permissions on, 
 #### Antigravity CLI
 
 ```sh
-agy mcp add appstoreconnect -- npx -y appstoreconnect-mcp
+agy mcp add appstoreconnect -- npx -y @imanng/appstoreconnect-mcp
 ```
 
 In `~/.gemini/config/mcp_config.json`, add `"timeoutSeconds": 600` to the `appstoreconnect` entry so that uploads aren't cut off at the default 180 seconds.
@@ -165,7 +165,7 @@ The docs don't say whether this also stops commands such as `cat` ([MCP](https:/
 For Code Assist Standard or Enterprise and paid API keys. Free, Google AI Pro and Ultra accounts moved to Antigravity CLI.
 
 ```sh
-gemini mcp add --scope user appstoreconnect npx -- -y appstoreconnect-mcp
+gemini mcp add --scope user appstoreconnect npx -- -y @imanng/appstoreconnect-mcp
 ```
 
 Don't add `--trust`, which skips Gemini's tool confirmations ([MCP docs](https://github.com/google-gemini/gemini-cli/blob/main/docs/tools/mcp-server.md)).
@@ -179,7 +179,7 @@ The desktop app's **Code** tab uses the [Claude Code](#claude-code) setup. For t
   "mcpServers": {
     "appstoreconnect": {
       "command": "npx",
-      "args": ["-y", "appstoreconnect-mcp"]
+      "args": ["-y", "@imanng/appstoreconnect-mcp"]
     }
   }
 }
@@ -187,7 +187,7 @@ The desktop app's **Code** tab uses the [Claude Code](#claude-code) setup. For t
 
 #### Any other agent
 
-Add a stdio MCP server whose command is `npx` and whose arguments are `-y` and `appstoreconnect-mcp`. It needs no environment variables and no login. To approve changes, the agent has to support MCP elicitation in form mode.
+Add a stdio MCP server whose command is `npx` and whose arguments are `-y` and `@imanng/appstoreconnect-mcp`. It needs no environment variables and no login. To approve changes, the agent has to support MCP elicitation in form mode.
 
 ## Set up Apple Ads
 

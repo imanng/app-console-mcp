@@ -12,8 +12,8 @@ Two local MCP servers for managing your apps from a coding agent such as Claude 
 You need Node 22.18 or later. Set up the key first, as each README explains, then add the servers you want:
 
 ```sh
-claude mcp add --scope user appstoreconnect -- npx -y appstoreconnect-mcp
-claude mcp add --scope user googleplayconsole -- npx -y googleplayconsole-mcp
+claude mcp add --scope user appstoreconnect -- npx -y @imanng/appstoreconnect-mcp
+claude mcp add --scope user googleplayconsole -- npx -y @imanng/googleplayconsole-mcp
 ```
 
 ## Build and test
@@ -30,7 +30,7 @@ The tests use fake APIs and don't touch your accounts.
 
 GitHub Actions sends new versions to npm when you create a GitHub release, and you approve them there. A published version can't be replaced.
 
-1. Raise the version: `npm version patch -w appstoreconnect-mcp` or `npm version patch -w googleplayconsole-mcp`. Put the same number in that package's `src/server.ts`.
+1. Raise the version: `npm version patch -w @imanng/appstoreconnect-mcp` or `npm version patch -w @imanng/googleplayconsole-mcp`. Put the same number in that package's `src/server.ts`.
 2. Commit and push.
 3. Create a release on GitHub. Only versions that aren't on npm yet are sent, after all tests pass.
 4. On npmjs.com, open **Staged Packages** and approve them.

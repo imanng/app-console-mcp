@@ -1,5 +1,5 @@
 {
-  "name": "appstoreconnect-mcp",
+  "name": "@imanng/appstoreconnect-mcp",
   "version": "0.0.1",
   "description": "Local MCP server for App Store Connect: releases, TestFlight, store listings and reviews.",
   "keywords": [
@@ -30,6 +30,9 @@
     "bin.js",
     "dist"
   ],
+  "publishConfig": {
+    "access": "public"
+  },
   "engines": {
     "node": ">=22.18"
   },

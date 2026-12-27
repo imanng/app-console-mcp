@@ -49,7 +49,7 @@ This blocks Claude Code's file tools and common commands such as `cat`. It does 
 ### 3. Add the server to Claude Code
 
 ```sh
-claude mcp add --scope user googleplayconsole -- npx -y googleplayconsole-mcp
+claude mcp add --scope user googleplayconsole -- npx -y @imanng/googleplayconsole-mcp
 ```
 
 It downloads the server from npm the first time, so the first start is slower.

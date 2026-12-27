@@ -1,5 +1,5 @@
 {
-  "name": "googleplayconsole-mcp",
+  "name": "@imanng/googleplayconsole-mcp",
   "version": "0.0.1",
   "description": "Local MCP server for Google Play Console: releases, store listings and reviews.",
   "keywords": [
@@ -29,6 +29,9 @@
     "bin.js",
     "dist"
   ],
+  "publishConfig": {
+    "access": "public"
+  },
   "engines": {
     "node": ">=22.18"
   },
