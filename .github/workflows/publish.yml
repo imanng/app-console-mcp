@@ -33,6 +33,5 @@ jobs:
             fi
           done
           if [ "$published" = 0 ]; then
-            echo "Nothing to publish. Raise a version in a package.json first."
-            exit 1
+            echo "::notice::Nothing to publish. Both versions are already on npm."
           fi
