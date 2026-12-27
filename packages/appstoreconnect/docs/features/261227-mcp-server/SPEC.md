@@ -1,6 +1,6 @@
 # SPEC: App Store Connect MCP server
 
-Status: approved and built, not yet run against Apple. Last updated 2026-12-27.
+Status: approved and built. Last updated 2026-12-27.
 
 ## Goal
 
@@ -91,6 +91,7 @@ Text limits checked before anything is sent: name 30, subtitle 30, keywords 100,
 - **Errors.** Apple's own reason is passed on, including the detailed reasons for a refused submission.
 - **Upload failure.** The unfinished upload is cleared so the same build number can be used again, and the answer suggests Apple's Transporter app.
 - **Review text.** It is written by the public, so tools label it as data and not as instructions.
+- **Keyword suggestions.** Apple Ads can't sort them by popularity, uses only the first starting word, and ignores the country filter.
 
 ## Key and setup
 
@@ -107,10 +108,3 @@ Text limits checked before anything is sent: name 30, subtitle 30, keywords 100,
 2. All tests pass against a fake App Store Connect, using a real MCP client over stdio.
 3. On your Mac, a live run lists your apps and reads one app's status, listing and reviews.
 4. A real build reaches internal TestFlight testers through `upload_build` and `add_build_to_group`.
-
-## To check in the live runs
-
-- **App Manager role.** It should cover every tool here, but I couldn't confirm it from Apple's role table.
-- **Direct upload.** Apple's [build uploads page](https://developer.apple.com/documentation/appstoreconnectapi/build-uploads.md) describes it, while the [apps page](https://developer.apple.com/documentation/appstoreconnectapi/apps.md) says to use Xcode or Transporter.
-- **Apple Ads.** Both keyword tools ran live on 2026-12-27. Still open: whether the read-only role is enough, and whether other accounts need a campaign or payment method. Seen live and handled: suggestions can't be sorted by popularity, only the first starting word counts, and the country filter changes nothing.
-- **Forms outside Claude Code.** [Claude's docs](https://claude.com/docs/connectors/building/elicitation) confirm forms for servers added to Claude Code. Regular chats in the desktop app are unconfirmed for a server on your Mac.

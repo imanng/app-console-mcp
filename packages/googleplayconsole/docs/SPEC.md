@@ -1,6 +1,6 @@
 # SPEC: Google Play Console MCP server
 
-Status: approved and built, not yet run against Google. Last updated 2026-12-27.
+Status: approved and built. Last updated 2026-12-27.
 
 ## Goal
 
@@ -110,9 +110,3 @@ Text limits checked before anything is sent: title 30, short description 80, ful
 2. All tests pass against a fake Google Play, using a real MCP client over stdio.
 3. On your Mac, a live run lists your apps and reads one app's tracks, listing and reviews.
 4. A real bundle reaches internal testing through `upload_bundle`.
-
-## To check in the live runs
-
-- **Waiting changes.** Whether committing an internal release also sends changes you left unsent in Play Console. If it does, internal releases will need your yes too.
-- **Other releases on a track.** Google's docs don't say whether an update must repeat releases already on the track. The first rollout change goes to a testing track to find out.
-- **Forms outside Claude Code.** [Claude's docs](https://claude.com/docs/connectors/building/elicitation) confirm forms for servers added to Claude Code. Regular chats in the desktop app are unconfirmed for a server on your Mac.
