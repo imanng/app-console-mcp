@@ -14,7 +14,7 @@ A usual release: upload_bundle (upload_apk for an app that still publishes APKs)
 
 export function createServer(load: () => Config = loadConfig): McpServer {
   const server = new McpServer(
-    { name: 'googleplayconsole', version: '0.1.0' },
+    { name: 'googleplayconsole', version: '0.0.1' },
     { capabilities: { tools: {} }, instructions: INSTRUCTIONS, requestState: { verify: verifyRequestState }, inputRequired: { roundTimeoutMs: 30 * 60_000 } },
   );
   const deps = { server, api: new GooglePlay(load) };

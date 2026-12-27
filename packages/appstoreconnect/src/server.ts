@@ -17,7 +17,7 @@ For keyword research, search_popularity and keyword_suggestions read Apple Ads d
 
 export function createServer(load: () => Config = loadConfig, loadAds: () => AdsConfig = loadAdsConfig): McpServer {
   const server = new McpServer(
-    { name: 'appstoreconnect', version: '0.1.0' },
+    { name: 'appstoreconnect', version: '0.0.1' },
     { capabilities: { tools: {} }, instructions: INSTRUCTIONS, requestState: { verify: verifyRequestState }, inputRequired: { roundTimeoutMs: 30 * 60_000 } },
   );
   const deps = { server, api: new AppStoreConnect(load), ads: new AppleAds(loadAds) };
