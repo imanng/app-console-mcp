@@ -1,8 +1,26 @@
 {
   "name": "googleplayconsole-mcp",
   "version": "0.1.0",
-  "private": true,
   "description": "Local MCP server for Google Play Console: releases, store listings and reviews.",
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "google-play",
+    "google-play-console",
+    "android",
+    "play-store"
+  ],
+  "homepage": "https://github.com/imanng/app-console-mcp/tree/main/packages/googleplayconsole#readme",
+  "bugs": {
+    "url": "https://github.com/imanng/app-console-mcp/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/imanng/app-console-mcp.git",
+    "directory": "packages/googleplayconsole"
+  },
+  "license": "MIT",
   "type": "module",
   "bin": {
     "googleplayconsole-mcp": "bin.js"
@@ -15,11 +33,12 @@
     "node": ">=22.18"
   },
   "scripts": {
-    "build": "tsc -p tsconfig.build.json",
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
     "typecheck": "tsc",
     "pretest": "npm run build",
     "test": "node --test 'test/*.test.ts'",
-    "check": "npm run typecheck && npm test"
+    "check": "npm run typecheck && npm test",
+    "prepublishOnly": "npm run check"
   },
   "dependencies": {
     "@modelcontextprotocol/server": "^2.6.0",

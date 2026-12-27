@@ -9,17 +9,7 @@ What it does and why is in [docs/SPEC.md](docs/SPEC.md).
 
 You need Node 22.18 or later (`node --version`).
 
-### 1. Build
-
-```sh
-cd ~/Desktop/wp/app-console-mcp
-npm install
-npm run check
-```
-
-`check` builds both servers and runs their tests against fake APIs. It doesn't touch your accounts.
-
-### 2. Add your key
+### 1. Add your key
 
 1. In a Google Cloud project, enable the [Google Play Developer API](https://console.developers.google.com/apis/api/androidpublisher.googleapis.com/). Search the API Library for **Google Play Developer Reporting API** and enable it too.
 2. [Create a service account](https://console.cloud.google.com/iam-admin/serviceaccounts). Open it, then under **Keys** add a new JSON key and download it.
@@ -37,9 +27,9 @@ mv ~/Downloads/YOUR-KEY-FILE.json ~/.config/googleplayconsole-mcp/service-accoun
 chmod 600 ~/.config/googleplayconsole-mcp/service-account.json
 ```
 
-Give it no financial permissions. Never paste the key into a chat or copy it into this folder.
+Give it no financial permissions. Never paste the key into a chat or copy it into a project folder.
 
-### 3. Stop Claude from reading the key
+### 2. Stop Claude from reading the key
 
 Add this to `~/.claude/settings.json`, merging it with any `permissions` you already have:
 
@@ -56,13 +46,14 @@ Add this to `~/.claude/settings.json`, merging it with any `permissions` you alr
 
 This blocks Claude Code's file tools and common commands such as `cat`. It does not block a script that opens the file itself, so it lowers the risk without removing it ([permission rules](https://code.claude.com/docs/en/permissions)).
 
-### 4. Add the server to Claude Code
+### 3. Add the server to Claude Code
 
 ```sh
-claude mcp add --scope user googleplayconsole -- "$(which node)" "$HOME/Desktop/wp/app-console-mcp/packages/googleplayconsole/bin.js"
+claude mcp add --scope user googleplayconsole -- npx -y googleplayconsole-mcp
 ```
 
-The full path to `node` matters if you use nvm. After switching Node versions, remove the server with `claude mcp remove --scope user googleplayconsole` and add it again.
+It downloads the server from npm the first time, so the first start is slower.
+If Claude Code can't find `npx`, which can happen with nvm, [run it from source](#run-from-source) with full paths instead.
 
 Then start Claude Code and ask: "List my apps on Google Play."
 
@@ -89,3 +80,24 @@ Use one Claude Code session at a time for the same app, because two would cancel
 ## Tools
 
 `list_apps`, `get_app_status`, `list_bundles`, `upload_bundle`, `upload_apk`, `create_release`, `promote_release`, `update_rollout`, `get_listing`, `update_listing`, `upload_images`, `delete_images`, `list_reviews`, `reply_to_review`, `read_api`.
+
+## Run from source
+
+Use this to change the code, or if your agent can't find `npx`.
+
+```sh
+git clone https://github.com/imanng/app-console-mcp.git
+cd app-console-mcp
+npm install
+npm run check
+```
+
+`check` builds both servers and runs their tests against fake APIs. It doesn't touch your accounts.
+
+Then, from the same folder, add the server to Claude Code:
+
+```sh
+claude mcp add --scope user googleplayconsole -- "$(which node)" "$PWD/packages/googleplayconsole/bin.js"
+```
+
+The full path to `node` matters if you use nvm. After moving the folder or switching Node versions, run `claude mcp remove --scope user googleplayconsole` and add it again.

@@ -1,8 +1,27 @@
 {
   "name": "appstoreconnect-mcp",
   "version": "0.1.0",
-  "private": true,
   "description": "Local MCP server for App Store Connect: releases, TestFlight, store listings and reviews.",
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "app-store-connect",
+    "testflight",
+    "app-store",
+    "ios",
+    "apple-ads"
+  ],
+  "homepage": "https://github.com/imanng/app-console-mcp/tree/main/packages/appstoreconnect#readme",
+  "bugs": {
+    "url": "https://github.com/imanng/app-console-mcp/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/imanng/app-console-mcp.git",
+    "directory": "packages/appstoreconnect"
+  },
+  "license": "MIT",
   "type": "module",
   "bin": {
     "appstoreconnect-mcp": "bin.js"
@@ -15,11 +34,12 @@
     "node": ">=22.18"
   },
   "scripts": {
-    "build": "tsc -p tsconfig.build.json",
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
     "typecheck": "tsc",
     "test": "node --test 'test/*.test.ts'",
     "check": "npm run typecheck && npm test",
-    "pretest": "npm run build"
+    "pretest": "npm run build",
+    "prepublishOnly": "npm run check"
   },
   "dependencies": {
     "@modelcontextprotocol/server": "^2.6.0",
