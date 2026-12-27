@@ -28,8 +28,11 @@ The tests use fake APIs and don't touch your accounts.
 
 ## Releasing
 
-GitHub Actions publishes to npm when you create a GitHub release. A published version can't be replaced.
+GitHub Actions sends new versions to npm when you create a GitHub release, and you approve them there. A published version can't be replaced.
 
 1. Raise the version: `npm version patch -w appstoreconnect-mcp` or `npm version patch -w googleplayconsole-mcp`. Put the same number in that package's `src/server.ts`.
 2. Commit and push.
-3. Create a release on GitHub. Only versions that aren't on npm yet are published, after their tests pass.
+3. Create a release on GitHub. Only versions that aren't on npm yet are sent, after all tests pass.
+4. On npmjs.com, open **Staged Packages** and approve them.
+
+The workflow signs in with the `NPM_TOKEN` repository secret, a granular npm token with **Read and write (stage only)** permission.

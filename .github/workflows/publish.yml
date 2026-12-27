@@ -1,13 +1,13 @@
 name: Publish
 
-# Runs when you create a GitHub release. npm trusts this workflow by its file name, so no token is stored.
+# Runs when you create a GitHub release. It stages each new version on npm, and nobody can install it until you approve it there.
 on:
   release:
     types: [published]
 
 permissions:
   contents: read
-  id-token: write
+  id-token: write # lets npm trust this workflow once a trusted publisher is set up
 
 jobs:
   publish:
@@ -17,21 +17,29 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: 24
+          check-latest: true # npm stage needs npm 11.15 or later
           registry-url: https://registry.npmjs.org
+          package-manager-cache: false
       - run: npm ci
-      - name: Publish new versions
+      - run: npm run check
+      - name: Stage new versions
+        env:
+          # Only this step sees the token, and --ignore-scripts keeps package scripts from running with it.
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
-          published=0
+          staged=0
           for dir in packages/appstoreconnect packages/googleplayconsole; do
             name=$(node -p "require('./$dir/package.json').name")
             version=$(node -p "require('./$dir/package.json').version")
             if [ -n "$(npm view "$name@$version" version 2>/dev/null)" ]; then
               echo "$name@$version is already on npm, skipping."
             else
-              npm publish -w "$name"
-              published=1
+              npm stage publish -w "$name" --ignore-scripts
+              staged=1
             fi
           done
-          if [ "$published" = 0 ]; then
+          if [ "$staged" = 1 ]; then
+            echo "::notice::Approve the new versions on npmjs.com, under Staged Packages."
+          else
             echo "::notice::Nothing to publish. Both versions are already on npm."
           fi
