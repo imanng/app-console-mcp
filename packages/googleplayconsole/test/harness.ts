@@ -54,8 +54,7 @@ export function transport(api: FakeGooglePlay, dir: string): StdioClientTranspor
   });
 }
 
-export async function connect(api: FakeGooglePlay, { era = '2026', forms = true }: { era?: Era; forms?: boolean } = {}): Promise<Connection> {
-  const dir = configDir();
+export async function connect(api: FakeGooglePlay, { era = '2026', forms = true, dir = configDir() }: { era?: Era; forms?: boolean; dir?: string } = {}): Promise<Connection> {
   const client = new Client(
     { name: 'test', version: '1' },
     { capabilities: forms ? { elicitation: { form: {} } } : {}, versionNegotiation: { mode: era === '2025' ? 'legacy' : 'auto' } },

@@ -5,7 +5,7 @@ Two local MCP servers for managing your apps from a coding agent such as Claude 
 | Server | Manages | Set up |
 | --- | --- | --- |
 | [App Store Connect](packages/appstoreconnect) | App Store releases, TestFlight, listings, reviews, keyword research | [README](packages/appstoreconnect/README.md) |
-| [Google Play Console](packages/googleplayconsole) | Google Play releases, listings, reviews | [README](packages/googleplayconsole/README.md) |
+| [Google Play Console](packages/googleplayconsole) | Google Play releases, listings, reviews, keyword research | [README](packages/googleplayconsole/README.md) |
 
 ## Add to Claude Code
 

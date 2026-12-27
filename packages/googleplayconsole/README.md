@@ -57,6 +57,30 @@ If Claude Code can't find `npx`, which can happen with nvm, [run it from source]
 
 Then start Claude Code and ask: "List my apps on Google Play."
 
+## Set up keyword ideas
+
+Only `keyword_ideas` needs this, and it works without the Google Play key. It suggests keywords with their monthly searches from Google Ads Keyword Planner.
+The numbers are for Google web search. Google doesn't publish search volumes for Google Play, so use them to compare terms.
+
+You need a Google Ads account. The API is [free to use](https://developers.google.com/google-ads/api/docs/productionize/access-levels?hl=en).
+
+1. In a Google Cloud project, enable the [Google Ads API](https://console.cloud.google.com/apis/library/googleads.googleapis.com).
+2. On the project's [Google Ads API Overview page](https://console.cloud.google.com/google/ads-apis/overview), apply for **Basic** access. Explorer access can't read keyword ideas. Google asks for [brand verification](https://developers.google.com/ads/blog/posts/2026/09/new-onboarding-experience-for-google-ads-api?hl=en) of the project first.
+3. In the same project, create a second service account and download a JSON key for it. Keeping it apart from the Google Play one means neither key can do the other's work.
+4. In Google Ads, under **Admin > Access and security**, add this service account's email address with **Read only** access.
+5. Put the key and your Google Ads account number in the private folder, replacing the file name and the number:
+
+```sh
+mkdir -p ~/.config/googleplayconsole-mcp && chmod 700 ~/.config/googleplayconsole-mcp
+mv ~/Downloads/YOUR-ADS-KEY-FILE.json ~/.config/googleplayconsole-mcp/ads-service-account.json
+chmod 600 ~/.config/googleplayconsole-mcp/ads-service-account.json
+echo '{ "googleAds": { "customerId": "123-456-7890" } }' > ~/.config/googleplayconsole-mcp/config.json
+```
+
+If you added the service account to a manager account instead, also add `"loginCustomerId"` with the manager account's number, next to `"customerId"`.
+
+Then restart Claude Code and ask: "Find keyword ideas for a ticket collecting app in Vietnam."
+
 ## What asks you first
 
 | Happens at once | Opens a form |
@@ -79,7 +103,7 @@ Use one Claude Code session at a time for the same app, because two would cancel
 
 ## Tools
 
-`list_apps`, `get_app_status`, `list_bundles`, `upload_bundle`, `upload_apk`, `create_release`, `promote_release`, `update_rollout`, `get_listing`, `update_listing`, `upload_images`, `delete_images`, `list_reviews`, `reply_to_review`, `read_api`.
+`list_apps`, `get_app_status`, `list_bundles`, `upload_bundle`, `upload_apk`, `create_release`, `promote_release`, `update_rollout`, `get_listing`, `update_listing`, `upload_images`, `delete_images`, `list_reviews`, `reply_to_review`, `keyword_ideas`, `read_api`.
 
 ## Run from source
 

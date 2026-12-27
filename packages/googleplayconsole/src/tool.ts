@@ -1,9 +1,11 @@
 import type { CallToolResult, McpServer, ServerContext, ToolAnnotations } from '@modelcontextprotocol/server';
+import type { GoogleAds } from './ads.ts';
 import type { GooglePlay } from './client.ts';
 
 export interface Deps {
   server: McpServer;
   api: GooglePlay;
+  ads: GoogleAds;
 }
 
 export const READ: ToolAnnotations = { readOnlyHint: true, openWorldHint: true };

@@ -1,19 +1,10 @@
-import { createPrivateKey, sign } from 'node:crypto';
 import { openAsBlob } from 'node:fs';
 import type { Config } from './config.ts';
+import { ApiError, SignIn, withRetry } from './signin.ts';
 
 export type Query = Record<string, string | number | boolean | undefined>;
 
-export class ApiError extends Error {
-  readonly status: number;
-  constructor(status: number, message: string) {
-    super(message);
-    this.status = status;
-  }
-}
-
 const SCOPES = 'https://www.googleapis.com/auth/androidpublisher https://www.googleapis.com/auth/playdeveloperreporting';
-const READ_ATTEMPTS = 3;
 
 interface Send {
   method: string;
@@ -25,10 +16,11 @@ interface Send {
 export class GooglePlay {
   #load: () => Config;
   #config: Config | undefined;
-  #token: { value: string; expires: number } | undefined;
+  #signIn: SignIn;
 
   constructor(load: () => Config) {
     this.#load = load;
+    this.#signIn = new SignIn(() => this.#settings(), SCOPES);
   }
 
   /** Reads from the publisher API, or from the reporting API for its `/v1…` paths. */
@@ -106,31 +98,12 @@ export class GooglePlay {
   async #send({ method, url, headers, body }: Send): Promise<Response> {
     const res = await fetch(url, {
       method,
-      headers: { ...headers, authorization: `Bearer ${await this.#bearer()}`, accept: 'application/json' },
+      headers: { ...headers, authorization: `Bearer ${await this.#signIn.token()}`, accept: 'application/json' },
       body: body as RequestInit['body'],
       redirect: 'error',
     });
     if (!res.ok) throw new ApiError(res.status, describeError(res.status, await res.text()));
     return res;
-  }
-
-  async #bearer(): Promise<string> {
-    const now = Math.floor(Date.now() / 1000);
-    if (this.#token && this.#token.expires - now > 60) return this.#token.value;
-    const config = this.#settings();
-    const assertion = signedRequest(config, now);
-    const answer = await withRetry(async () => {
-      const res = await fetch(config.tokenUrl, {
-        method: 'POST',
-        body: new URLSearchParams({ grant_type: 'urn:ietf:params:oauth:grant-type:jwt-bearer', assertion }),
-        redirect: 'error',
-      });
-      const text = await res.text();
-      if (!res.ok) throw new ApiError(res.status, `Google would not sign in with this key (${res.status}). ${signInReason(text)}`);
-      return JSON.parse(text) as { access_token: string; expires_in: number };
-    });
-    this.#token = { value: answer.access_token, expires: now + answer.expires_in };
-    return answer.access_token;
   }
 }
 
@@ -138,36 +111,6 @@ function address(base: string, path: string, query: Query = {}): URL {
   const url = new URL(base + path);
   for (const [key, value] of Object.entries(query)) if (value !== undefined) url.searchParams.set(key, String(value));
   return url;
-}
-
-/** A request for a token, signed with the service account's key. The key itself is never sent. */
-function signedRequest({ email, keyId, privateKey, tokenUrl }: Config, now: number): string {
-  const encode = (value: object) => Buffer.from(JSON.stringify(value)).toString('base64url');
-  const head = encode({ alg: 'RS256', typ: 'JWT', kid: keyId });
-  const claims = encode({ iss: email, scope: SCOPES, aud: tokenUrl, iat: now, exp: now + 3600 });
-  const signature = sign('sha256', Buffer.from(`${head}.${claims}`), createPrivateKey(privateKey));
-  return `${head}.${claims}.${signature.toString('base64url')}`;
-}
-
-async function withRetry<T>(run: () => Promise<T>): Promise<T> {
-  for (let attempt = 1; ; attempt++) {
-    try {
-      return await run();
-    } catch (error) {
-      const temporary = error instanceof ApiError ? error.status === 429 || error.status >= 500 : error instanceof TypeError;
-      if (!temporary || attempt === READ_ATTEMPTS) throw error;
-      await new Promise(resolve => setTimeout(resolve, 500 * 2 ** attempt));
-    }
-  }
-}
-
-function signInReason(text: string): string {
-  try {
-    const { error, error_description } = JSON.parse(text) as { error?: string; error_description?: string };
-    return [error, error_description].filter(Boolean).join(': ');
-  } catch {
-    return '';
-  }
 }
 
 function describeError(status: number, text: string): string {

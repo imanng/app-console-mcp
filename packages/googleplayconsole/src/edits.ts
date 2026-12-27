@@ -2,7 +2,8 @@
  * Google collects changes in an "edit" and makes them all live when it is committed.
  * Opening a second edit for an app cancels the first, so edits for one app take turns.
  */
-import { ApiError, type GooglePlay } from './client.ts';
+import type { GooglePlay } from './client.ts';
+import { ApiError } from './signin.ts';
 import { appPath } from './lookup.ts';
 
 export interface Edit {

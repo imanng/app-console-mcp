@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 import { readFile, stat } from 'node:fs/promises';
 import { basename } from 'node:path';
 import { z } from 'zod';
-import { ApiError } from '../client.ts';
+import { ApiError } from '../signin.ts';
 import { confirm, showChange, quote } from '../../../shared/confirm.ts';
 import { withEdit, type Edit } from '../edits.ts';
 import { appArg, findApp, languageArg, segment, type App } from '../lookup.ts';

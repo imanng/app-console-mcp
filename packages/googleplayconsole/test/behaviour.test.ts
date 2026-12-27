@@ -130,7 +130,7 @@ describe('tools', () => {
     assert.deepEqual(
       tools.map(t => t.name).sort(),
       [
-        'create_release', 'delete_images', 'get_app_status', 'get_listing', 'list_apps', 'list_bundles', 'list_reviews',
+        'create_release', 'delete_images', 'get_app_status', 'get_listing', 'keyword_ideas', 'list_apps', 'list_bundles', 'list_reviews',
         'promote_release', 'read_api', 'reply_to_review', 'update_listing', 'update_rollout', 'upload_apk', 'upload_bundle',
         'upload_images',
       ],

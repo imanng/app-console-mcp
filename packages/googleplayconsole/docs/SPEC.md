@@ -73,6 +73,7 @@ Google collects changes in an edit and [makes them all live when it is committed
 | `delete_images` | app, language, image type, IDs | Removes them |
 | `list_reviews` | app, translate to, unanswered only | Recent reviews with your replies |
 | `reply_to_review` | app, review ID, text | Publishes or replaces a reply |
+| `keyword_ideas` | keywords, url, country, language, limit | New keyword ideas with monthly Google web searches, from Google Ads Keyword Planner |
 | `read_api` | path, query | Any other Google Play lookup. GET requests only |
 
 Text limits checked before anything is sent: title 30, short description 80, full description 4,000, release notes 500, review reply 350.
@@ -85,6 +86,7 @@ Text limits checked before anything is sent: title 30, short description 80, ful
 - **App names.** `list_apps` and name lookup use the Play Developer Reporting API. If it isn't enabled, package names still work.
 - **Internal track name.** Google's docs call it `qa`, while `internal` is also in use. The server reads the app's tracks to find the right one, and asks on a form if it can't tell.
 - **Review text.** It is written by the public, so tools label it as data and not as instructions.
+- **Keyword ideas.** The numbers are Google web searches, and every answer says so, because Google publishes none for Google Play. Competition is between advertisers. The Google Ads client can only read: it knows the keyword, country and language lookups and nothing else.
 
 ## Key and setup
 
@@ -98,9 +100,12 @@ Text limits checked before anything is sent: title 30, short description 80, ful
 - No financial permissions.
 - The key file goes in `~/.config/googleplayconsole-mcp/service-account.json`. The server refuses it if other users of the Mac can read it.
 - The key is sent nowhere. It signs a request to Google's sign-in service, which returns a one-hour token used only with Google's two Play APIs.
+- `keyword_ideas` has its own service account, whose key goes in `ads-service-account.json` in the same folder. The Google Ads account number goes in `config.json`. Neither key can do the other's work.
+- Its Google Cloud project needs the Google Ads API with [Basic access](https://developers.google.com/google-ads/api/docs/productionize/access-levels?hl=en), and the service account needs read-only access to the [Google Ads account](https://developers.google.com/google-ads/api/docs/oauth/service-accounts?hl=en).
 
 ## Limits set by Google
 
+- Keyword ideas: [one request a second](https://developers.google.com/google-ads/api/docs/best-practices/quotas?hl=en), which the server keeps to.
 - Reviews: only production reviews that have a comment and were written or changed [in the last week](https://developers.google.com/android-publisher/reply-to-reviews?hl=en).
 - One icon and one feature graphic per language, and up to 8 screenshots per device type.
 

@@ -51,7 +51,7 @@ function initialReviews(): Review[] {
   ];
 }
 
-type Answer = [number, unknown?, Record<string, string>?];
+export type Answer = [number, unknown?, Record<string, string>?];
 
 export class FakeGooglePlay {
   url = '';
@@ -67,12 +67,15 @@ export class FakeGooglePlay {
   requests: string[] = [];
   commits: URLSearchParams[] = [];
   tokens = 0;
-  issued = new Set<string>();
+  /** Each token, with who it is for and what it may be used for. */
+  issued = new Map<string, { email: string; scope: string }>();
   tokenLifetime = 3600;
   uploads: { bytes: number; authorization?: string }[] = [];
   openEdits = new Map<string, State>();
   /** Lets a test make a request fail: return a status for "METHOD /path". */
   fail: (key: string) => number | { status: number; message: string } | undefined = () => undefined;
+  /** Answers Google Ads requests. */
+  ads: (req: IncomingMessage, path: string, raw: Buffer) => Answer = (_, path) => error(404, `The fake has no ${path}`);
   #server: Server | undefined;
   #next = 1;
   #session = new Map<string, { id: string; kind: 'bundles' | 'apks' }>();
@@ -120,10 +123,12 @@ export class FakeGooglePlay {
     const chunks: Buffer[] = [];
     for await (const chunk of req) chunks.push(chunk as Buffer);
     const raw = Buffer.concat(chunks);
+    if (path.startsWith('/v26/')) return this.ads(req, path, raw);
 
     if (path === '/token') return this.#token(new URLSearchParams(raw.toString()));
     this.requests.push(`${req.method} ${path}${url.search}`);
-    if (!this.issued.has(req.headers.authorization?.replace('Bearer ', '') ?? '')) return error(401, 'Bad token');
+    const token = this.issued.get(req.headers.authorization?.replace('Bearer ', '') ?? '');
+    if (!token?.scope.includes('/auth/androidpublisher')) return error(401, 'Bad token');
     const failure = this.fail(`${req.method} ${path}`);
     if (typeof failure === 'number') return error(failure, `Refused ${req.method} ${path}`);
     if (failure) return error(failure.status, failure.message);
@@ -238,11 +243,12 @@ export class FakeGooglePlay {
     const [head, claims, signature] = form.get('assertion')?.split('.') ?? [];
     const signed = verify('sha256', Buffer.from(`${head}.${claims}`), publicKey, Buffer.from(signature ?? '', 'base64url'));
     const { iss, aud, scope, exp, iat } = JSON.parse(Buffer.from(claims!, 'base64url').toString());
-    if (!signed || iss !== 'robot@example.iam.gserviceaccount.com' || aud !== `${this.url}/token` || !scope.includes('/auth/androidpublisher') || exp - iat > 3600) {
+    const scopes: Record<string, string> = { 'robot@example.iam.gserviceaccount.com': '/auth/androidpublisher', 'ads-robot@example.iam.gserviceaccount.com': '/auth/adwords' };
+    if (!signed || !scopes[iss] || aud !== `${this.url}/token` || !scope.includes(scopes[iss]) || exp - iat > 3600) {
       return [400, { error: 'invalid_grant', error_description: 'Bad signature or claims' }];
     }
     const token = `token-${++this.tokens}`;
-    this.issued.add(token);
+    this.issued.set(token, { email: iss, scope });
     return [200, { access_token: token, expires_in: this.tokenLifetime }];
   }
 }
