@@ -254,16 +254,3 @@ Your agent's app draws the form and sends back the answer, and the server can't 
 ## Tools
 
 `list_apps`, `get_app_status`, `list_builds`, `upload_build`, `list_testflight_groups`, `add_build_to_group`, `create_version`, `update_version`, `submit_for_review`, `cancel_submission`, `release_version`, `set_phased_release`, `get_listing`, `update_listing`, `upload_screenshots`, `delete_screenshots`, `list_reviews`, `reply_to_review`, `delete_review_reply`, `search_popularity`, `keyword_suggestions`, `read_api`.
-
-## Not yet checked against Apple
-
-The tests use a fake App Store Connect. These need a run with your key:
-
-- That the App Manager role covers every tool.
-- That `upload_build` works with your .ipa. Apple's docs disagree on uploading this way. If it fails, use Apple's Transporter app.
-- That each action behaves on your real apps as it does against the fake. Start with reading, then an internal TestFlight build.
-
-
-Both keyword tools have run against real Apple Ads. It isn't confirmed that the read-only role is enough, or whether Apple wants a running campaign or a payment method on other accounts.
-
-Of the agents above, only Claude Code is known to work with this server end to end.

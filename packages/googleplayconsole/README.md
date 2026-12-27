@@ -76,6 +76,8 @@ Then start Claude Code and ask: "List my apps on Google Play."
 | | Adding, replacing or deleting images (it also asks whether they were made with AI) |
 | | Publishing or replacing a review reply |
 
+Releasing to internal testing may also send changes you left unsent in Play Console.
+
 A form also opens if the server can't tell which of your tracks is internal testing.
 If the app you're using can't show a form, those actions are refused. Forms are known to work in Claude Code in the terminal and in local sessions of the desktop app's Code tab.
 
@@ -87,12 +89,3 @@ Use one Claude Code session at a time for the same app, because two would cancel
 ## Tools
 
 `list_apps`, `get_app_status`, `list_bundles`, `upload_bundle`, `upload_apk`, `create_release`, `promote_release`, `update_rollout`, `get_listing`, `update_listing`, `upload_images`, `delete_images`, `list_reviews`, `reply_to_review`, `read_api`.
-
-## Not yet checked against Google
-
-The tests use a fake Google Play. These need a run with your key:
-
-- That `get_app_status` shows your internal testing track as `qa` or `internal`. Check this first if you also have a closed testing track with one of those names.
-- Whether releasing to internal testing also sends changes you left unsent in Play Console. Try it with a harmless one waiting. If it does, tell Claude, because internal releases should then ask you first.
-- That a staged rollout keeps the earlier releases on the track. Try the first one on a closed testing track.
-- That uploading a real .aab or .apk works.
