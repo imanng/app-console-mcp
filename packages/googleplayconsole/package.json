@@ -1,0 +1,28 @@
+{
+  "name": "googleplayconsole-mcp",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local MCP server for Google Play Console: releases, store listings and reviews.",
+  "type": "module",
+  "bin": {
+    "googleplayconsole-mcp": "bin.js"
+  },
+  "files": [
+    "bin.js",
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc",
+    "pretest": "npm run build",
+    "test": "node --test 'test/*.test.ts'",
+    "check": "npm run typecheck && npm test"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "^2.6.0",
+    "zod": "^4.6.7"
+  }
+}

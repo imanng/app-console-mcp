@@ -1,0 +1,28 @@
+{
+  "name": "appstoreconnect-mcp",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local MCP server for App Store Connect: releases, TestFlight, store listings and reviews.",
+  "type": "module",
+  "bin": {
+    "appstoreconnect-mcp": "bin.js"
+  },
+  "files": [
+    "bin.js",
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc",
+    "test": "node --test 'test/*.test.ts'",
+    "check": "npm run typecheck && npm test",
+    "pretest": "npm run build"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "^2.6.0",
+    "zod": "^4.6.7"
+  }
+}
